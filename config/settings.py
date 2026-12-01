@@ -260,3 +260,15 @@ NEGOCIO.update({
     'responsable': '',   # pendiente: nombre del dueño o razón social
     'email_datos': '',   # pendiente: correo para consultas y reclamos de datos
 })
+
+# Registros: los errores 500 quedan en el journal del servicio (journalctl).
+LOGGING = {
+    'version': 1,
+    'disable_existing_loggers': False,
+    'formatters': {'simple': {'format': '%(asctime)s %(levelname)s %(name)s: %(message)s'}},
+    'handlers': {'consola': {'class': 'logging.StreamHandler', 'formatter': 'simple'}},
+    'loggers': {
+        'django.request': {'handlers': ['consola'], 'level': 'ERROR', 'propagate': False},
+        'musica': {'handlers': ['consola'], 'level': 'WARNING', 'propagate': False},
+    },
+}

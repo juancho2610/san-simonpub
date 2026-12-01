@@ -16,6 +16,14 @@ class UsuarioAdmin(UserAdmin):
     fieldsets = UserAdmin.fieldsets + (
         ('San Simón Pub', {'fields': ('rol', 'telefono')}),
     )
+    # El formulario de "agregar usuario" también pide correo (único) y rol.
+    add_fieldsets = (
+        (None, {
+            'classes': ('wide',),
+            'fields': ('username', 'email', 'rol')
+                      + UserAdmin.add_fieldsets[0][1]['fields'][1:],
+        }),
+    )
     list_display = ('username', 'email', 'rol', 'is_active')
     list_filter = ('rol', 'is_active')
 
